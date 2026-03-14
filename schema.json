@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["planCostShares", "linkedPlanServices", "_org", "objectId", "objectType", "planType", "creationDate"],
+  "properties": {
+    "planCostShares": {
+      "type": "object",
+      "required": ["deductible", "_org", "copay", "objectId", "objectType"],
+      "properties": {
+        "deductible": { "type": "number" },
+        "_org": { "type": "string" },
+        "copay": { "type": "number" },
+        "objectId": { "type": "string" },
+        "objectType": { "type": "string" }
+      }
+    },
+    "linkedPlanServices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["linkedService", "planserviceCostShares", "_org", "objectId", "objectType"],
+        "properties": {
+          "linkedService": {
+            "type": "object",
+            "required": ["_org", "objectId", "objectType", "name"],
+            "properties": {
+              "_org": { "type": "string" },
+              "objectId": { "type": "string" },
+              "objectType": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          },
+          "planserviceCostShares": {
+            "type": "object",
+            "required": ["deductible", "_org", "copay", "objectId", "objectType"],
+            "properties": {
+              "deductible": { "type": "number" },
+              "_org": { "type": "string" },
+              "copay": { "type": "number" },
+              "objectId": { "type": "string" },
+              "objectType": { "type": "string" }
+            }
+          },
+          "_org": { "type": "string" },
+          "objectId": { "type": "string" },
+          "objectType": { "type": "string" }
+        }
+      }
+    },
+    "_org": { "type": "string" },
+    "objectId": { "type": "string" },
+    "objectType": { "type": "string" },
+    "planType": { "type": "string" },
+    "creationDate": { "type": "string" }
+  }
+}
